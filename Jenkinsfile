@@ -5,6 +5,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+        DOCKER = "C:/Users/Jeevan/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe"
     }
 
     stages {
@@ -22,13 +23,13 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t localhost:5000/abh-app:%BUILD_NUMBER% .'
+                bat '"%DOCKER%" build -t localhost:5000/abh-app:%BUILD_NUMBER% .'
             }
         }
 
         stage('Push Image') {
             steps {
-                bat 'docker push localhost:5000/abh-app:%BUILD_NUMBER%'
+                bat '"%DOCKER%" push localhost:5000/abh-app:%BUILD_NUMBER%'
             }
         }
     }
