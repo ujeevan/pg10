@@ -23,13 +23,13 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                bat '"%DOCKER%" build -t localhost:5000/abh-app:%BUILD_NUMBER% .'
+                bat '"%DOCKER%" build -t localhost:5001/abh-app:%BUILD_NUMBER% .'
             }
         }
 
         stage('Push Image') {
             steps {
-                bat '"%DOCKER%" push localhost:5000/abh-app:%BUILD_NUMBER%'
+                bat '"%DOCKER%" push localhost:5001/abh-app:%BUILD_NUMBER%'
             }
         }
     }
