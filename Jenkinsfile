@@ -16,7 +16,7 @@ pipeline {
 
         stage('Build and Test') {
             steps {
-                bat '"C:\\Users\\Jeevan\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" app.py'
+                bat '"C:\Users\Jeevan\AppData\Local\Python\bin\python.exe" app.py'
             }
         }
 
